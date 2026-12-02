@@ -3454,7 +3454,7 @@ __metadata:
     react-dom: ^18.3.1
     react-helmet-async: ^2.0.5
     react-resize-detector: ^9.1.1
-    react-router-dom: ^7.18.2
+    react-router-dom: ^7.18.7
     regenerator-runtime: ^0.14.1
     sass: ^1.100.0
     sass-loader: ^14.2.1
@@ -10967,31 +10967,34 @@ __metadata:
   languageName: node
   linkType: hard
 
-"react-router-dom@npm:^7.18.2":
-  version: 7.18.2
-  resolution: "react-router-dom@npm:7.18.2"
+"react-router-dom@npm:^7.18.7":
+  version: 7.18.7
+  resolution: "react-router-dom@npm:7.18.7"
   dependencies:
-    react-router: 7.18.2
+    react-router: 7.18.7
   peerDependencies:
     react: ">=18"
     react-dom: ">=18"
-  checksum: 7e5443a1bfb84878af72ea87bd1890514008399d6098a4b578ddedb938c6c5495c40dc7d17de8eccd8b00839a12dae0d80daf09270176dbbffa3ca38a7a0cadd
+  checksum: ac1a6a6563a87d0e57eab77aec0e7386c72720f8ae7cc6780a1542d60cef9921eaf861bd43eee8813682346ac089554bf458d696c6fcd71718a8df0eb5fd44f7
   languageName: node
   linkType: hard
 
-"react-router@npm:7.18.2":
-  version: 7.18.2
-  resolution: "react-router@npm:7.18.2"
+"react-router@npm:7.18.7":
+  version: 7.18.7
+  resolution: "react-router@npm:7.18.7"
   dependencies:
     cookie: ^1.0.1
     set-cookie-parser: ^2.6.0
   peerDependencies:
+    "@types/react": ">=18"
     react: ">=18"
     react-dom: ">=18"
   peerDependenciesMeta:
+    "@types/react":
+      optional: true
     react-dom:
       optional: true
-  checksum: 945d24fd3ec7f113f384fde00463fd75b7f1cf5bf76fc2cd1f46cfc2c5610516c538ec55f9294d11a72988179949ed1b8470e4b2571d4b7031016f83c55f51cc
+  checksum: 562f37dbb97a604353f3568a6066e05f841fe65cc15269c094d64137e79c9d3d007aa47c815fcf0af33c0d7bc6655c2635513fad96a818d457effe94d8076091
   languageName: node
   linkType: hard
 
