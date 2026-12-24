@@ -3446,7 +3446,6 @@ __metadata:
     jest: ^29.7.0
     jest-environment-jsdom: ^29.7.0
     jest-junit: ^17.0.0
-    js-yaml: 5.6.0
     jscodeshift: ^17.4.1
     license-check-and-add: ^4.0.5
     lodash: ^4.18.0
@@ -3730,13 +3729,6 @@ __metadata:
   version: 2.0.1
   resolution: "argparse@npm:2.0.1"
   checksum: 83644b56493e89a254bae05702abf3a1101b4fa4d0ca31df1c9985275a5a5bd47b3c27b7fa0b71098d41114d8ca000e6ed90cad764b306f8a503665e4d517ced
-  languageName: node
-  linkType: hard
-
-"argparse@npm:^3.0.3":
-  version: 3.0.4
-  resolution: "argparse@npm:3.0.4"
-  checksum: b1c3b9611a251b400483ea97631e4ae27ba32a2cd8fe314cb3110b6694d6d3f551c4a675681aa03bcccadeb228e8f040a04e73cb19ac696dd280ae7a059e3231
   languageName: node
   linkType: hard
 
@@ -8791,17 +8783,6 @@ __metadata:
   version: 4.0.0
   resolution: "js-tokens@npm:4.0.0"
   checksum: 8a95213a5a77deb6cbe94d86340e8d9ace2b93bc367790b260101d2f36a2eaf4e4e22d9fa9cf459b38af3a32fb4190e638024cf82ec95ef708680e405ea7cc78
-  languageName: node
-  linkType: hard
-
-"js-yaml@npm:5.6.0":
-  version: 5.6.0
-  resolution: "js-yaml@npm:5.6.0"
-  dependencies:
-    argparse: ^3.0.3
-  bin:
-    js-yaml: bin/js-yaml.mjs
-  checksum: 3aa360d69830248f19e5e5493d623e2bdb8513674de4f0a7ab0b593cf183ddd2d74b9b7790642f2825ba71b098aed68d9df5f74a9a8b79dd9dd7dbe0d5e8ee17
   languageName: node
   linkType: hard
 
