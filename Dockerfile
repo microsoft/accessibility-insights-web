@@ -5,7 +5,7 @@
 # reference: https://stackoverflow.com/a/51683309/3711475
 # reference: https://github.com/GoogleChrome/puppeteer/blob/master/docs/troubleshooting.md#running-puppeteer-in-docker
 
-FROM mcr.microsoft.com/playwright:v1.48.2-noble AS setup
+FROM mcr.microsoft.com/playwright:v1.62.1-noble AS setup
 
 USER root
 
