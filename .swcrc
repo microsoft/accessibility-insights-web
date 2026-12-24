@@ -4,6 +4,9 @@
             "syntax": "typescript",
             "tsx": true
         },
+        "transform": {
+            "useDefineForClassFields": false
+        },
         "target": "es2022"
     },
     "module": {
