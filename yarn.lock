@@ -2809,12 +2809,12 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@types/node@npm:^22.7.3":
-  version: 22.7.3
-  resolution: "@types/node@npm:22.7.3"
+"@types/node@npm:^24.19.5":
+  version: 24.19.5
+  resolution: "@types/node@npm:24.19.5"
   dependencies:
-    undici-types: ~6.19.2
-  checksum: 1785ceb0d7b05b2a68df85ec89f2c76bc57a59f4f7a349966f2f7c8ee531d59dcba1adb4e3fddb19e0981ded96bf255291858e6b56dfe7984247b3a4f1227a22
+    undici-types: ">=7.24.0 <7.24.7"
+  checksum: 08438ab74667f4b1e449eb0d1ddc8f39c4e0c2c611598b0dc1a113873cb3cd568cc49472599c61fda9facc876edd5493596fcebdf7b0f498aac9f2ea144bca74
   languageName: node
   linkType: hard
 
@@ -3398,7 +3398,7 @@ __metadata:
     "@types/jsdom": ^21.1.6
     "@types/lodash": ^4.17.13
     "@types/luxon": ^3.4.2
-    "@types/node": ^22.7.3
+    "@types/node": ^24.19.5
     "@types/react": ^18.3.1
     "@types/react-dom": ^18.3.0
     "@types/react-helmet": ^6.1.11
@@ -13030,10 +13030,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"undici-types@npm:~6.19.2":
-  version: 6.19.8
-  resolution: "undici-types@npm:6.19.8"
-  checksum: de51f1b447d22571cf155dfe14ff6d12c5bdaec237c765085b439c38ca8518fc360e88c70f99469162bf2e14188a7b0bcb06e1ed2dc031042b984b0bb9544017
+"undici-types@npm:>=7.24.0 <7.24.7":
+  version: 7.24.6
+  resolution: "undici-types@npm:7.24.6"
+  checksum: e79802e37dc472c6324850d938b5df6b9e796f6a1bb5f8ccd24f3a6d17eae94a9cc125506c8b339a3293ffbad81daeba30b843e564c1d237b3c8deafd98b6267
   languageName: node
   linkType: hard
 
