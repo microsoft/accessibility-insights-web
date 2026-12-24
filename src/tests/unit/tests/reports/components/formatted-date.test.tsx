@@ -33,9 +33,13 @@ describe('FormattedDate', () => {
             const formattedDate = new FormattedDate(props);
             const actual = formattedDate.render();
 
-            expect(actual.props.children).toBe(expected);
+            expect(normalizeSpaces(actual.props.children)).toBe(normalizeSpaces(expected));
         }
     });
+
+    function normalizeSpaces(value: string): string {
+        return value.replace(/[\u202f\u00a0]/g, ' ');
+    }
 
     function platformSupportsNonEnLocales(): boolean {
         // Node 14 and all modern browsers support this
