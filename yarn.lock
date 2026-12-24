@@ -1328,208 +1328,211 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@fluentui/date-time-utilities@npm:^8.6.3":
-  version: 8.6.3
-  resolution: "@fluentui/date-time-utilities@npm:8.6.3"
+"@fluentui/date-time-utilities@npm:^8.6.11":
+  version: 8.6.11
+  resolution: "@fluentui/date-time-utilities@npm:8.6.11"
   dependencies:
-    "@fluentui/set-version": ^8.2.17
+    "@fluentui/set-version": ^8.2.24
     tslib: ^2.1.0
-  checksum: 9bcad79335ee8a6328089cf8c0087bf2ebbca99b6f9ed99722b9cbda2eb5c963dee61e822a916a1387a7188359cdae2ff3ba4718d79e5fea11332d0eb751f167
+  checksum: 3eb21eaff8ce6df3b3deb648d91d62034afa88f3ca86d829bb818da19d038186f6052481dd07600b9c8ff1fefd950e1544f083b299e980ff2ac4f447043d1a99
   languageName: node
   linkType: hard
 
-"@fluentui/dom-utilities@npm:^2.3.1":
-  version: 2.3.1
-  resolution: "@fluentui/dom-utilities@npm:2.3.1"
+"@fluentui/dom-utilities@npm:^2.3.10":
+  version: 2.3.10
+  resolution: "@fluentui/dom-utilities@npm:2.3.10"
   dependencies:
-    "@fluentui/set-version": ^8.2.17
+    "@fluentui/set-version": ^8.2.24
     tslib: ^2.1.0
-  checksum: e53807a370cfdcddf2bea048f9432007d3e2d91d30d7752a287d04cf963bdc0c72a87eb8639937e1e60976930b7b336dd029ef8f44948c3abf6bea84371f3732
+  checksum: e43a3832c6407b750851868d2c40b3b2ec744fa415d3b05d696676a4ca0d973f507e184c326949162e1aa23b9f3e71fbbce3c7b0cdc6cd4e0a0cb6957d5c9c30
   languageName: node
   linkType: hard
 
-"@fluentui/font-icons-mdl2@npm:^8.5.38":
-  version: 8.5.38
-  resolution: "@fluentui/font-icons-mdl2@npm:8.5.38"
+"@fluentui/font-icons-mdl2@npm:^8.5.77":
+  version: 8.5.77
+  resolution: "@fluentui/font-icons-mdl2@npm:8.5.77"
   dependencies:
-    "@fluentui/set-version": ^8.2.17
-    "@fluentui/style-utilities": ^8.10.9
-    "@fluentui/utilities": ^8.15.4
+    "@fluentui/set-version": ^8.2.24
+    "@fluentui/style-utilities": ^8.15.5
+    "@fluentui/utilities": ^8.17.4
     tslib: ^2.1.0
-  checksum: d787f35a0a509b727d2eb90738f97e0a3b38a246143c181b8bbd0b2f0d15f57a13b3400e0e72614542833558d8176618f26b23853e7927aa4cc4e2cf69ea2cf7
+  checksum: 46d5ca35e3abbbfdee73f1685ab4cc767a0eb20c8cebc8ba7892d35eed06baf10ff73e88e45db590e4aa4897ecbbb7f288809f2027da8a2a6901b41b3942a958
   languageName: node
   linkType: hard
 
-"@fluentui/foundation-legacy@npm:^8.4.4":
-  version: 8.4.4
-  resolution: "@fluentui/foundation-legacy@npm:8.4.4"
+"@fluentui/foundation-legacy@npm:^8.6.10":
+  version: 8.6.10
+  resolution: "@fluentui/foundation-legacy@npm:8.6.10"
   dependencies:
-    "@fluentui/merge-styles": ^8.6.4
-    "@fluentui/set-version": ^8.2.17
-    "@fluentui/style-utilities": ^8.10.9
-    "@fluentui/utilities": ^8.15.4
-    tslib: ^2.1.0
-  peerDependencies:
-    "@types/react": ">=16.8.0 <19.0.0"
-    react: ">=16.8.0 <19.0.0"
-  checksum: 717023ac29b5f70048d58b507be21c8ad35e7049afadaa5363ba43d25cdef2247122eca391674592307972cf356b13088a54375106ab0e79a23e45cd354c0b6e
-  languageName: node
-  linkType: hard
-
-"@fluentui/keyboard-key@npm:^0.4.17":
-  version: 0.4.17
-  resolution: "@fluentui/keyboard-key@npm:0.4.17"
-  dependencies:
-    tslib: ^2.1.0
-  checksum: 968f7c379ca073b0afd4d7fcc7af62f264c996772231752b885f0927e322f6857c920561e6025592698b8dd2713a0741608b79315accd4194c47c64e28e33f36
-  languageName: node
-  linkType: hard
-
-"@fluentui/merge-styles@npm:^8.6.4":
-  version: 8.6.4
-  resolution: "@fluentui/merge-styles@npm:8.6.4"
-  dependencies:
-    "@fluentui/set-version": ^8.2.17
-    tslib: ^2.1.0
-  checksum: 86cc6f7c7a35bdf594d7f6799cbcf5928d8f072bbe633d940c2213432ed112f534a0c7dfbb36a5c4fe0ffccf634f7bd7b7c564a3fdcb650d08a30cbf0221c40f
-  languageName: node
-  linkType: hard
-
-"@fluentui/react-focus@npm:^8.9.1":
-  version: 8.9.1
-  resolution: "@fluentui/react-focus@npm:8.9.1"
-  dependencies:
-    "@fluentui/keyboard-key": ^0.4.17
-    "@fluentui/merge-styles": ^8.6.4
-    "@fluentui/set-version": ^8.2.17
-    "@fluentui/style-utilities": ^8.10.9
-    "@fluentui/utilities": ^8.15.4
+    "@fluentui/merge-styles": ^8.6.16
+    "@fluentui/set-version": ^8.2.24
+    "@fluentui/style-utilities": ^8.15.5
+    "@fluentui/utilities": ^8.17.4
     tslib: ^2.1.0
   peerDependencies:
-    "@types/react": ">=16.8.0 <19.0.0"
-    react: ">=16.8.0 <19.0.0"
-  checksum: db1d6afc1e979ecda6106f279b94db77ed9ad1b419933ee9f8f763386498d8cfd71d2429f63a5f195217296ebd09d1cd9fe00a64287626294ec0296ac734c32e
+    "@types/react": ">=16.8.0 <20.0.0"
+    react: ">=16.8.0 <20.0.0"
+  checksum: 69598013cf7df0a574ff635c490d6958166207b88c46f65715ed6b970d791ef0bd038139e16588021ddbb6f0a1e9808dcf71460d489917bf7a39b0c59dba08e9
   languageName: node
   linkType: hard
 
-"@fluentui/react-hooks@npm:^8.8.1":
-  version: 8.8.1
-  resolution: "@fluentui/react-hooks@npm:8.8.1"
+"@fluentui/keyboard-key@npm:^0.4.23":
+  version: 0.4.23
+  resolution: "@fluentui/keyboard-key@npm:0.4.23"
   dependencies:
-    "@fluentui/react-window-provider": ^2.2.21
-    "@fluentui/set-version": ^8.2.17
-    "@fluentui/utilities": ^8.15.4
+    tslib: ^2.1.0
+  checksum: 63d9d21948ad5baa5fd17cdbc4b2a6a0cb225c1763b8e94e9a3b5aa7e8bacfc268bf51d5ae33d0ca875f36b5755d6bd050f09ad101b5eaca5f7719550695b2bc
+  languageName: node
+  linkType: hard
+
+"@fluentui/merge-styles@npm:^8.6.16":
+  version: 8.6.16
+  resolution: "@fluentui/merge-styles@npm:8.6.16"
+  dependencies:
+    "@fluentui/set-version": ^8.2.24
+    tslib: ^2.1.0
+  checksum: c77efb18c206cea6da755560944f0ef63e970e38ee00288801276a76839d1627d5a61c52257acaea9d4d3ebec774542c07881da1aaee6b1d848b5f89dcd3777a
+  languageName: node
+  linkType: hard
+
+"@fluentui/react-focus@npm:^8.10.10":
+  version: 8.10.10
+  resolution: "@fluentui/react-focus@npm:8.10.10"
+  dependencies:
+    "@fluentui/keyboard-key": ^0.4.23
+    "@fluentui/merge-styles": ^8.6.16
+    "@fluentui/set-version": ^8.2.24
+    "@fluentui/style-utilities": ^8.15.5
+    "@fluentui/utilities": ^8.17.4
     tslib: ^2.1.0
   peerDependencies:
-    "@types/react": ">=16.8.0 <19.0.0"
-    react: ">=16.8.0 <19.0.0"
-  checksum: 8687ed3bb8fe2fcb45cf527f31b3f370c15ce7005ce1d355cd23b6fd79266ddef2772c16c846b346a64872dcc6a93bf8278081a06cc1c1525e1d9efb41970b31
+    "@types/react": ">=16.8.0 <20.0.0"
+    react: ">=16.8.0 <20.0.0"
+  checksum: ce885f22044e075d1e18414d6e1d9ccef81e89334d53f5a4a73d4ea5ce13122c28f6e97fe96c121d0b8a72076b0c2edf63b7963bdf9f2760fed54f84466f6956
   languageName: node
   linkType: hard
 
-"@fluentui/react-portal-compat-context@npm:^9.0.11":
-  version: 9.0.11
-  resolution: "@fluentui/react-portal-compat-context@npm:9.0.11"
+"@fluentui/react-hooks@npm:^8.10.4":
+  version: 8.10.4
+  resolution: "@fluentui/react-hooks@npm:8.10.4"
+  dependencies:
+    "@fluentui/react-window-provider": ^2.3.2
+    "@fluentui/set-version": ^8.2.24
+    "@fluentui/utilities": ^8.17.4
+    tslib: ^2.1.0
+  peerDependencies:
+    "@types/react": ">=16.8.0 <20.0.0"
+    react: ">=16.8.0 <20.0.0"
+  checksum: 61307c4ea74c2edf85df938f1643976819905bd5232f3b563f77f9db0b2d7fda1e530d6a5ef045a0d27bcbc7841825e97ba729ff2cf2649dc609436caf35e8b0
+  languageName: node
+  linkType: hard
+
+"@fluentui/react-portal-compat-context@npm:^9.0.17":
+  version: 9.0.17
+  resolution: "@fluentui/react-portal-compat-context@npm:9.0.17"
   dependencies:
     "@swc/helpers": ^0.5.1
   peerDependencies:
-    "@types/react": ">=16.14.0 <19.0.0"
-    react: ">=16.14.0 <19.0.0"
-  checksum: b7e6d881e3101c00b576b80f8cd7f1b30fc1fdc1a3a6699126eb99570f8061b8ec35e2e7427df9a9b510e564defd71e959a161acfca8f25a94199cea7f218cca
+    "@types/react": ">=16.14.0 <20.0.0"
+    react: ">=16.14.0 <20.0.0"
+  peerDependenciesMeta:
+    "@types/react":
+      optional: true
+  checksum: d2b3ba614bf6f1c970b3595a0cbc0d4056707b76c7a0d623559e852a2c0eb68cead6b8694fdc049c34d2f996821aeb15227a98c0465bba49ac5b4d052faed5c0
   languageName: node
   linkType: hard
 
-"@fluentui/react-window-provider@npm:^2.2.21":
-  version: 2.2.21
-  resolution: "@fluentui/react-window-provider@npm:2.2.21"
+"@fluentui/react-window-provider@npm:^2.3.2":
+  version: 2.3.2
+  resolution: "@fluentui/react-window-provider@npm:2.3.2"
   dependencies:
-    "@fluentui/set-version": ^8.2.17
+    "@fluentui/set-version": ^8.2.24
     tslib: ^2.1.0
   peerDependencies:
-    "@types/react": ">=16.8.0 <19.0.0"
-    react: ">=16.8.0 <19.0.0"
-  checksum: f64962b598270afde6933441d5b866b46430feb39bfa7402a39066dc6d8bfdff3cbe06b9f7f4045b180ed95c6eec59a4b8d3bf466745f83490dda137bb5cfc1f
+    "@types/react": ">=16.8.0 <20.0.0"
+    react: ">=16.8.0 <20.0.0"
+  checksum: f75577726c0bf9e4362867169105c03c0be0299a119ae0ecb974415c03eedc96e5435887ab4e9515d2e04cb2a46fe186ddbcf6aaac686b89f6ad8f78a8da9b3b
   languageName: node
   linkType: hard
 
-"@fluentui/react@npm:^8.118.1":
-  version: 8.118.2
-  resolution: "@fluentui/react@npm:8.118.2"
+"@fluentui/react@npm:8.125.11":
+  version: 8.125.11
+  resolution: "@fluentui/react@npm:8.125.11"
   dependencies:
-    "@fluentui/date-time-utilities": ^8.6.3
-    "@fluentui/font-icons-mdl2": ^8.5.38
-    "@fluentui/foundation-legacy": ^8.4.4
-    "@fluentui/merge-styles": ^8.6.4
-    "@fluentui/react-focus": ^8.9.1
-    "@fluentui/react-hooks": ^8.8.1
-    "@fluentui/react-portal-compat-context": ^9.0.11
-    "@fluentui/react-window-provider": ^2.2.21
-    "@fluentui/set-version": ^8.2.17
-    "@fluentui/style-utilities": ^8.10.9
-    "@fluentui/theme": ^2.6.47
-    "@fluentui/utilities": ^8.15.4
+    "@fluentui/date-time-utilities": ^8.6.11
+    "@fluentui/font-icons-mdl2": ^8.5.77
+    "@fluentui/foundation-legacy": ^8.6.10
+    "@fluentui/merge-styles": ^8.6.16
+    "@fluentui/react-focus": ^8.10.10
+    "@fluentui/react-hooks": ^8.10.4
+    "@fluentui/react-portal-compat-context": ^9.0.17
+    "@fluentui/react-window-provider": ^2.3.2
+    "@fluentui/set-version": ^8.2.24
+    "@fluentui/style-utilities": ^8.15.5
+    "@fluentui/theme": ^2.7.4
+    "@fluentui/utilities": ^8.17.4
     "@microsoft/load-themed-styles": ^1.10.26
     tslib: ^2.1.0
   peerDependencies:
-    "@types/react": ">=16.8.0 <19.0.0"
-    "@types/react-dom": ">=16.8.0 <19.0.0"
-    react: ">=16.8.0 <19.0.0"
-    react-dom: ">=16.8.0 <19.0.0"
-  checksum: e60030846ec777db935bdcff056abd1b3f0a6d08ba841b585cef9ed3f4e1e324e10ec8885545d00326103cf4ce23ab3ae3c311246ae2efdc352a36722be4f428
+    "@types/react": ">=16.8.0 <20.0.0"
+    "@types/react-dom": ">=16.8.0 <20.0.0"
+    react: ">=16.8.0 <20.0.0"
+    react-dom: ">=16.8.0 <20.0.0"
+  checksum: 6b212e28397ab5e37121aa84aa1e5754edabf82fa364ceb5adb9aca4c254d944e6a2077eab65d6de51e6e563495daec9662f8f598aee92f44f4ee13251c23089
   languageName: node
   linkType: hard
 
-"@fluentui/set-version@npm:^8.2.17":
-  version: 8.2.17
-  resolution: "@fluentui/set-version@npm:8.2.17"
+"@fluentui/set-version@npm:^8.2.24":
+  version: 8.2.24
+  resolution: "@fluentui/set-version@npm:8.2.24"
   dependencies:
     tslib: ^2.1.0
-  checksum: 0372d356af34322cda56f83a1f6eb25e1a6313d9a8f2c61199be00a9bfa75b05360a99c0b6adc9b951aaf82a9ca8d33708ea87dd167fc0452754a50cdcc8bdcd
+  checksum: a9280242d941a2cfc7f48f5eef18aaca5788fb8a4773fa49dddbd2298c94716e1684c85082e2aed6d4bb2df19e249e7215f1e2e588b3913242a06da8e9d00d19
   languageName: node
   linkType: hard
 
-"@fluentui/style-utilities@npm:^8.10.9":
-  version: 8.10.9
-  resolution: "@fluentui/style-utilities@npm:8.10.9"
+"@fluentui/style-utilities@npm:^8.15.5":
+  version: 8.15.5
+  resolution: "@fluentui/style-utilities@npm:8.15.5"
   dependencies:
-    "@fluentui/merge-styles": ^8.6.4
-    "@fluentui/set-version": ^8.2.17
-    "@fluentui/theme": ^2.6.47
-    "@fluentui/utilities": ^8.15.4
+    "@fluentui/merge-styles": ^8.6.16
+    "@fluentui/set-version": ^8.2.24
+    "@fluentui/theme": ^2.7.4
+    "@fluentui/utilities": ^8.17.4
     "@microsoft/load-themed-styles": ^1.10.26
     tslib: ^2.1.0
-  checksum: 06ece09305a862f1af5cc85060ef61a260d0f12c3361a8ebaa92c71b7888c75f99782e2214198aa689ba911db653431b9c86f4f42334ae9180a23205c103d4b2
+  checksum: 49dc5c28675c2e40d54093691db288b6a68b2cf9301ce41d89e3ded4b3325a6ea648b6c3f1e094022774d16d30a5dc05c71a739a1eb5ac6118a4a1bf38cc550b
   languageName: node
   linkType: hard
 
-"@fluentui/theme@npm:^2.6.47":
-  version: 2.6.47
-  resolution: "@fluentui/theme@npm:2.6.47"
+"@fluentui/theme@npm:^2.7.4":
+  version: 2.7.4
+  resolution: "@fluentui/theme@npm:2.7.4"
   dependencies:
-    "@fluentui/merge-styles": ^8.6.4
-    "@fluentui/set-version": ^8.2.17
-    "@fluentui/utilities": ^8.15.4
+    "@fluentui/merge-styles": ^8.6.16
+    "@fluentui/set-version": ^8.2.24
+    "@fluentui/utilities": ^8.17.4
     tslib: ^2.1.0
   peerDependencies:
-    "@types/react": ">=16.8.0 <19.0.0"
-    react: ">=16.8.0 <19.0.0"
-  checksum: 569716c27fc3236733d80a05f45c10226e1ea8eeda23523a027eba03cb75c987264aa799e159447cb5c5452cb585847953551984dc49d945ca29089ac01ec165
+    "@types/react": ">=16.8.0 <20.0.0"
+    react: ">=16.8.0 <20.0.0"
+  checksum: 93b34e19f87d7ecf340b5618a65c896dd201a5dea223b556ace52b643b86e41448827f6cf82b20ad6d4ab5739e0cb93b5aac6c4152d2a40666f72d3b9006fc1d
   languageName: node
   linkType: hard
 
-"@fluentui/utilities@npm:^8.15.4":
-  version: 8.15.4
-  resolution: "@fluentui/utilities@npm:8.15.4"
+"@fluentui/utilities@npm:^8.17.4":
+  version: 8.17.4
+  resolution: "@fluentui/utilities@npm:8.17.4"
   dependencies:
-    "@fluentui/dom-utilities": ^2.3.1
-    "@fluentui/merge-styles": ^8.6.4
-    "@fluentui/react-window-provider": ^2.2.21
-    "@fluentui/set-version": ^8.2.17
+    "@fluentui/dom-utilities": ^2.3.10
+    "@fluentui/merge-styles": ^8.6.16
+    "@fluentui/react-window-provider": ^2.3.2
+    "@fluentui/set-version": ^8.2.24
     tslib: ^2.1.0
   peerDependencies:
-    "@types/react": ">=16.8.0 <19.0.0"
-    react: ">=16.8.0 <19.0.0"
-  checksum: a71026265a4a47f8906307bd55a8100731096773a2787bbdfce8c77e077a9b7737638afb500aa82ab43f97337a55776c2322d620d40542d84fd17276da165cde
+    "@types/react": ">=16.8.0 <20.0.0"
+    react: ">=16.8.0 <20.0.0"
+  checksum: 3bd97bb7afd78e4157e948d328890188abc89e29452a67d2c12ac947ae4ccb44cffbd29b2ab23da8e557906138c35394e8dd67cb0cc98b0d444e4018f23f1016
   languageName: node
   linkType: hard
 
@@ -2668,13 +2671,12 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@types/chrome@npm:0.0.260":
-  version: 0.0.260
-  resolution: "@types/chrome@npm:0.0.260"
+"@types/chrome@npm:0.3.10":
+  version: 0.3.10
+  resolution: "@types/chrome@npm:0.3.10"
   dependencies:
-    "@types/filesystem": "*"
     "@types/har-format": "*"
-  checksum: d42651cdd8b8b19cace6f4e1677a841a51b263b3308c838a69af4d328da68e94c56a81b6ed46a54bf86034599d17d2136b803d732144e714d06b34f99bc4852a
+  checksum: 1b8f8b9d103b51ccc83a5652c0469d8331a1a82858b7e5b3956cfd30284f68e3dc64b000207f6becbf285b81a4d7e484b344c9b1bfec30340a6bd31b1e753f62
   languageName: node
   linkType: hard
 
@@ -2682,22 +2684,6 @@ __metadata:
   version: 1.0.8
   resolution: "@types/estree@npm:1.0.8"
   checksum: bd93e2e415b6f182ec4da1074e1f36c480f1d26add3e696d54fb30c09bc470897e41361c8fd957bf0985024f8fbf1e6e2aff977d79352ef7eb93a5c6dcff6c11
-  languageName: node
-  linkType: hard
-
-"@types/filesystem@npm:*":
-  version: 0.0.36
-  resolution: "@types/filesystem@npm:0.0.36"
-  dependencies:
-    "@types/filewriter": "*"
-  checksum: fad9f6b291598e65a0c5e73e685977b2c86c9bdb1ede5ce29eb35f196bbdf8d668a32bd4361624391ae1eb699362daa13442b75177dd73c6b300967fdd1ed765
-  languageName: node
-  linkType: hard
-
-"@types/filewriter@npm:*":
-  version: 0.0.33
-  resolution: "@types/filewriter@npm:0.0.33"
-  checksum: 56ba7f0d3c2dafbb899e7f5a9574df41d2f07494040aa09f9fd51c7004c0b255c36c554333c380b23625afb50e50cf1d13f5925d956a627d4ee6e3fbe8f3176b
   languageName: node
   linkType: hard
 
@@ -2947,17 +2933,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@types/uuid@npm:^9.0.7":
-  version: 9.0.8
-  resolution: "@types/uuid@npm:9.0.8"
-  checksum: b8c60b7ba8250356b5088302583d1704a4e1a13558d143c549c408bf8920535602ffc12394ede77f8a8083511b023704bc66d1345792714002bfa261b17c5275
-  languageName: node
-  linkType: hard
-
-"@types/webextension-polyfill@npm:^0.10.7":
-  version: 0.10.7
-  resolution: "@types/webextension-polyfill@npm:0.10.7"
-  checksum: 372064d5e007ab7889ea4f7b634d311f85bb78b13bf174a28781699ca21e8daa61ccd371dafe6b3f4fa3c9fe1fee11a5dbe52ed66f3cf84c1738cd18a535cbb7
+"@types/webextension-polyfill@npm:0.12.6":
+  version: 0.12.6
+  resolution: "@types/webextension-polyfill@npm:0.12.6"
+  checksum: 5974fb96b6255d818b1914c626a1ed1846be3918e41f9dc66b38fbb506477aa691cd2131233a2afcd81bdd047ffb450568beea92372707f600ba6f81b16fe128
   languageName: node
   linkType: hard
 
@@ -3390,7 +3369,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "accessibility-insights-report@workspace:packages/report"
   dependencies:
-    "@fluentui/react": ^8.118.1
+    "@fluentui/react": 8.125.11
     axe-core: 4.11.3
     classnames: ^2.5.1
     lodash: ^4.18.0
@@ -3406,7 +3385,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "accessibility-insights-ui@workspace:packages/ui"
   dependencies:
-    "@fluentui/react": ^8.118.1
+    "@fluentui/react": 8.125.11
     axe-core: 4.11.3
     classnames: ^2.5.1
     lodash: ^4.18.0
@@ -3424,7 +3403,7 @@ __metadata:
   resolution: "accessibility-insights-web@workspace:."
   dependencies:
     "@esbuild-plugins/node-resolve": ^0.2.2
-    "@fluentui/react": ^8.118.1
+    "@fluentui/react": 8.125.11
     "@microsoft/applicationinsights-web": ^2.8.15
     "@swc/core": 1.16.31
     "@swc/jest": ^0.2.39
@@ -3433,7 +3412,7 @@ __metadata:
     "@testing-library/react": ^16.3.3
     "@testing-library/user-event": ^14.6.15
     "@thelabnyc/typed-scss-modules": ^8.2.4
-    "@types/chrome": 0.0.260
+    "@types/chrome": 0.3.10
     "@types/jest": ^29.5.14
     "@types/jsdom": ^21.1.7
     "@types/lodash": ^4.17.28
@@ -3444,8 +3423,7 @@ __metadata:
     "@types/react-helmet": ^6.1.11
     "@types/serve-static": ^1.15.10
     "@types/ua-parser-js": ^0.7.39
-    "@types/uuid": ^9.0.7
-    "@types/webextension-polyfill": ^0.10.7
+    "@types/webextension-polyfill": 0.12.6
     "@typescript-eslint/eslint-plugin": ^5.61.0
     "@typescript-eslint/parser": ^6.18.1
     ajv: ^8.20.0
@@ -3496,7 +3474,7 @@ __metadata:
     react-resize-detector: ^9.1.1
     react-router-dom: ^7.18.8
     regenerator-runtime: ^0.14.1
-    sass: ^1.100.0
+    sass: 1.109.0
     sass-loader: ^14.2.1
     serve-static: ^1.16.3
     simple-git: ^3.36.0
@@ -11494,9 +11472,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"sass@npm:^1.100.0":
-  version: 1.100.0
-  resolution: "sass@npm:1.100.0"
+"sass@npm:1.109.0":
+  version: 1.109.0
+  resolution: "sass@npm:1.109.0"
   dependencies:
     "@parcel/watcher": ^2.4.1
     chokidar: ^5.0.0
@@ -11507,7 +11485,7 @@ __metadata:
       optional: true
   bin:
     sass: sass.js
-  checksum: 4513474bd3a03cbc3e6eabf3ad8dd787d497d2083f5a30cc045114a016131192316180f017b58d590546558a2ced9ed4441baf41bc05bd6f3d5270f32eec4086
+  checksum: 9a39d20266204d1dcbcbd5a132550dc54dfaabfa5b4e3f399b62435b1f4ded2f12416344fd7d22288742ed2a838b4df0a78f4e3a1a82e18c0b13d7775afc5185
   languageName: node
   linkType: hard
 
