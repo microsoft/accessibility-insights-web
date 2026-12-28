@@ -30,5 +30,5 @@ module.exports = {
     rootDir: rootDir,
     roots: [currentDir],
     setupFilesAfterEnv: [...baseConfig.setupFilesAfterEnv, `${currentDir}/setup/test-setup.ts`],
-    testEnvironment: 'jsdom',
+    testEnvironment: require.resolve('./playwright-environment.js'),
 };
