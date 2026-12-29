@@ -695,6 +695,40 @@ describe('AssessmentStore', () => {
         });
     });
 
+    test('an aborted scan leaves an unevaluated requirement unknown and unscanned', async () => {
+        const initial = new AssessmentDataBuilder()
+            .with('testStepStatus', { [requirementKey]: getDefaultTestStepData() })
+            .build();
+        const payload: ScanCompletedPayload<any> = {
+            selectorMap: {},
+            scanResult: { scanTimedOut: true } as ScanResults,
+            testType: assessmentType,
+            key: requirementKey,
+            scanIncompleteWarnings: ['scan-aborted'],
+        };
+        assessmentsProviderMock
+            .setup(provider => provider.all())
+            .returns(() => assessmentsProvider.all());
+        assessmentsProviderMock
+            .setup(provider => provider.forType(assessmentType))
+            .returns(() => assessmentMock.object);
+        assessmentMock.setup(am => am.getVisualizationConfiguration()).returns(() => configStub);
+
+        const expected = {
+            ...initial,
+            testStepStatus: {
+                [requirementKey]: generateTestStepData(ManualTestStatus.UNKNOWN, false),
+            },
+            scanIncompleteWarnings: payload.scanIncompleteWarnings,
+        };
+        await createStoreTesterForAssessmentActions('scanCompleted')
+            .withActionParam(payload)
+            .testListenerToBeCalledOnce(
+                getStateWithAssessment(initial),
+                getStateWithAssessment(expected),
+            );
+    });
+
     test('onScanCompleted with an assisted requirement', async () => {
         const initialAssessmentData = new AssessmentDataBuilder()
             .with('testStepStatus', {

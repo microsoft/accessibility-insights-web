@@ -13,6 +13,7 @@ import {
     ConvertUnifiedStoreDataToScanNodeResultsCallback,
 } from 'common/store-data-to-scan-node-result-converter';
 import { ScanMetadata } from 'common/types/store-data/unified-data-interface';
+import { VisualizationType } from 'common/types/visualization-type';
 import {
     DetailsViewOverlay,
     DetailsViewOverlayDeps,
@@ -161,6 +162,17 @@ export const DetailsViewContent = NamedFC<DetailsViewContentProps>('DetailsViewC
 
         const selectedTestKey =
             props.deps.visualizationConfigurationFactory.getConfiguration(selectedTest).key;
+        let scanIncompleteWarnings = storeState.unifiedScanResultStoreData.scanIncompleteWarnings;
+        if (selectedTest === VisualizationType.NeedsReview) {
+            scanIncompleteWarnings =
+                storeState.needsReviewScanResultStoreData.scanIncompleteWarnings;
+        } else if (
+            selectedTest === VisualizationType.AutomatedChecks ||
+            selectedTest === VisualizationType.AutomatedChecksQuickAssess
+        ) {
+            scanIncompleteWarnings =
+                assessmentStoreData.assessments[selectedTestKey]?.scanIncompleteWarnings;
+        }
         const selectedCardSelectionStoreData = assessmentCardSelectionStoreData[selectedTestKey];
 
         const assessmentScanNodeResults = deps.convertAssessmentStoreDataToScanNodeResults(
@@ -229,9 +241,7 @@ export const DetailsViewContent = NamedFC<DetailsViewContentProps>('DetailsViewC
                 automatedChecksCardsViewData={automatedChecksCardsViewData}
                 needsReviewCardsViewData={needsReviewCardsViewData}
                 assessmentCardsViewData={assessmentCardsViewData}
-                scanIncompleteWarnings={
-                    storeState.unifiedScanResultStoreData.scanIncompleteWarnings
-                }
+                scanIncompleteWarnings={scanIncompleteWarnings}
                 scanMetadata={scanMetadata}
                 isSideNavOpen={props.isSideNavOpen}
                 setSideNavOpen={props.setSideNavOpen}

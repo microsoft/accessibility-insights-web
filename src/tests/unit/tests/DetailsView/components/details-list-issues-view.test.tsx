@@ -21,6 +21,7 @@ import { IssuesTable } from 'DetailsView/components/issues-table';
 import * as React from 'react';
 import {
     expectMockedComponentPropsToMatchSnapshots,
+    getMockComponentClassPropsForCall,
     mockReactComponents,
 } from 'tests/unit/mock-helpers/mock-module-helpers';
 import { IMock, Mock, MockBehavior } from 'typemoq';
@@ -88,6 +89,18 @@ describe('DetailsListIssuesView', () => {
         verifyAll();
         expect(actual.asFragment()).toMatchSnapshot();
     });
+
+    it.each(['scan-aborted', 'frame-skipped'] as const)(
+        'shows available cards only for completed scans (%s)',
+        warning => {
+            props.visualizationStoreData.scanning = null;
+            props.scanIncompleteWarnings = [warning];
+            render(<DetailsListIssuesView {...props} />);
+            expect(getMockComponentClassPropsForCall(IssuesTable).cardsViewData).toBe(
+                warning === 'scan-aborted' ? null : props.cardsViewData,
+            );
+        },
+    );
 
     function verifyAll(): void {
         getStoreDataMock.verifyAll();

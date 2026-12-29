@@ -8,24 +8,56 @@ import { RuleResult, ScanResults } from 'scanner/iruleresults';
 import { ScanOptions } from 'scanner/scan-options';
 import { DictionaryStringTo } from 'types/common-types';
 
+export const DEFAULT_SCAN_TIMEOUT_MS = 30000;
+
 export class ScannerUtils {
     public constructor(
         private readonly scanner: typeof scanRunner,
         private readonly logger: Logger,
         private readonly generateUID?: () => string,
         private readonly getIncludedAlwaysRulesFunc: () => string[] = getIncludedAlwaysRules,
+        private readonly scanTimeoutMs: number = DEFAULT_SCAN_TIMEOUT_MS,
     ) {}
 
     public scan(options: ScanOptions, callback: (results: ScanResults) => void): void {
-        this.scanner(
-            options,
-            axeResults => {
-                callback(axeResults);
-            },
-            err => {
-                this.logger.log(`failed to scan with error - ${err}`);
-            },
-        );
+        let scanCompleted = false;
+        const timeout = setTimeout(() => {
+            this.logger.log(`scan timed out after ${this.scanTimeoutMs}ms`);
+            complete({ scanTimedOut: true });
+        }, this.scanTimeoutMs);
+
+        const complete = (results: Partial<ScanResults>): void => {
+            if (scanCompleted) {
+                return;
+            }
+
+            scanCompleted = true;
+            clearTimeout(timeout);
+            callback({
+                passes: [],
+                violations: [],
+                inapplicable: [],
+                incomplete: [],
+                timestamp: new Date().toISOString(),
+                targetPageUrl: '',
+                targetPageTitle: '',
+                ...results,
+            });
+        };
+
+        try {
+            this.scanner(
+                options,
+                axeResults => complete(axeResults),
+                err => {
+                    this.logger.log(`failed to scan with error - ${err}`);
+                    complete({ scanFailed: true });
+                },
+            );
+        } catch (err) {
+            this.logger.log(`failed to start scan with error - ${err}`);
+            complete({ scanFailed: true });
+        }
     }
 
     public getIncompleteInstances = (

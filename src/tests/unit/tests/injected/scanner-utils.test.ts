@@ -86,6 +86,70 @@ describe('ScannerUtilsTest', () => {
         });
     });
 
+    test.each([false, true])('scanner failure is not a timeout (throws = %s)', throws => {
+        scannerMock
+            .setup(sm => sm(It.isAny(), It.isAny(), It.isAny()))
+            .callback((_, __, errorCallback) => {
+                const error = new Error('scan failed');
+                if (throws) {
+                    throw error;
+                }
+                errorCallback(error);
+            });
+
+        testSubject = new ScannerUtils(
+            scannerMock.object,
+            Mock.ofType<Logger>().object,
+            null,
+            () => [],
+            1000,
+        );
+
+        const callback = jest.fn();
+        testSubject.scan({}, callback);
+        expect(callback).toHaveBeenCalledTimes(1);
+        expect(callback.mock.calls[0][0].scanTimedOut).toBeUndefined();
+        expect(callback.mock.calls[0][0].scanFailed).toBe(true);
+    });
+
+    test('scan completes with an incomplete result when the scanner does not respond', () => {
+        jest.useFakeTimers();
+        try {
+            let resolveScan: (results: ScanResults) => void;
+            scannerMock
+                .setup(sm => sm(It.isAny(), It.isAny(), It.isAny()))
+                .callback((_, success) => {
+                    resolveScan = success;
+                });
+            testSubject = new ScannerUtils(
+                scannerMock.object,
+                Mock.ofType<Logger>().object,
+                null,
+                () => [],
+                1000,
+            );
+
+            const callback = jest.fn();
+            testSubject.scan({}, callback);
+
+            expect(callback).not.toHaveBeenCalled();
+            jest.advanceTimersByTime(1000);
+            expect(callback).toHaveBeenCalledWith(
+                expect.objectContaining({
+                    scanTimedOut: true,
+                    passes: [],
+                    violations: [],
+                    inapplicable: [],
+                    incomplete: [],
+                }),
+            );
+            resolveScan({} as ScanResults);
+            expect(callback).toHaveBeenCalledTimes(1);
+        } finally {
+            jest.useRealTimers();
+        }
+    });
+
     test('getFailingInstances', () => {
         const selectors = ['1', '2', '3'];
         const expectedElementSelectors = ['1', '2'];

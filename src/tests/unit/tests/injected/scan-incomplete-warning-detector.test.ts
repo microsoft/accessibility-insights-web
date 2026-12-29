@@ -65,4 +65,15 @@ describe('ScanIncompleteWarningDetector', () => {
             );
         },
     );
+
+    it.each([{ scanTimedOut: true }, { scanFailed: true }])(
+        'reports an aborted scan for %p',
+        result => {
+            const results = result as ScanResults;
+
+            expect(testSubject.detectScanIncompleteWarnings(results)).toStrictEqual([
+                'scan-aborted',
+            ]);
+        },
+    );
 });

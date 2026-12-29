@@ -43,7 +43,7 @@ export interface IssuesTableProps {
     featureFlags: FeatureFlagStoreData;
     userConfigurationStoreData: UserConfigurationStoreData;
     scanMetadata: ScanMetadata;
-    cardsViewData: CardsViewModel;
+    cardsViewData: CardsViewModel | null;
     instancesSection: ReactFCWithDisplayName<CommonInstancesSectionProps>;
     cardSelectionMessageCreator: CardSelectionMessageCreator;
     visualizationStoreData: VisualizationStoreData;
@@ -126,9 +126,13 @@ export class IssuesTable extends React.Component<IssuesTableProps> {
         return <div className={styles.issuesTableContent}>{this.renderComponent()}</div>;
     }
 
-    private renderComponent(): JSX.Element {
+    private renderComponent(): JSX.Element | null {
         if (this.props.scanning) {
             return this.renderSpinner('Scanning...');
+        }
+
+        if (this.props.cardsViewData == null) {
+            return null;
         }
 
         const InstancesSection = this.props.instancesSection;

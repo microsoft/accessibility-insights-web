@@ -112,6 +112,11 @@ export class RequirementView extends React.Component<RequirementViewProps> {
             )!;
         const isRequirementScanned =
             this.props.assessmentData.testStepStatus[requirement.key].isStepScanned;
+        const hideAbortedTable =
+            !isRequirementScanned &&
+            !requirement.isManual &&
+            !this.props.scanningInProgress &&
+            this.props.assessmentData.scanIncompleteWarnings?.includes('scan-aborted');
         const requirementHasVisualHelper = !!requirement.getVisualHelperToggle;
 
         const visualHelperToggleConfig: VisualHelperToggleConfig = {
@@ -156,28 +161,33 @@ export class RequirementView extends React.Component<RequirementViewProps> {
                                 {requirement.description}
                                 {visualHelperToggle}
                                 <RequirementInstructions howToTest={requirement.howToTest} />
-                                <RequirementTableSection
-                                    requirement={requirement}
-                                    assessmentNavState={this.props.assessmentNavState}
-                                    instancesMap={
-                                        this.props.assessmentData.generatedAssessmentInstancesMap!
-                                    }
-                                    manualRequirementResultMap={
-                                        this.props.assessmentData.manualTestStepResultMap!
-                                    }
-                                    assessmentInstanceTableHandler={
-                                        this.props.assessmentInstanceTableHandler
-                                    }
-                                    assessmentsProvider={deps.getProvider()}
-                                    featureFlagStoreData={this.props.featureFlagStoreData}
-                                    pathSnippetStoreData={this.props.pathSnippetStoreData}
-                                    scanningInProgress={this.props.scanningInProgress}
-                                    selectedRequirementHasVisualHelper={requirementHasVisualHelper}
-                                    isRequirementScanned={isRequirementScanned}
-                                    assessmentDefaultMessageGenerator={
-                                        deps.assessmentDefaultMessageGenerator
-                                    }
-                                />
+                                {!hideAbortedTable && (
+                                    <RequirementTableSection
+                                        requirement={requirement}
+                                        assessmentNavState={this.props.assessmentNavState}
+                                        instancesMap={
+                                            this.props.assessmentData
+                                                .generatedAssessmentInstancesMap!
+                                        }
+                                        manualRequirementResultMap={
+                                            this.props.assessmentData.manualTestStepResultMap!
+                                        }
+                                        assessmentInstanceTableHandler={
+                                            this.props.assessmentInstanceTableHandler
+                                        }
+                                        assessmentsProvider={deps.getProvider()}
+                                        featureFlagStoreData={this.props.featureFlagStoreData}
+                                        pathSnippetStoreData={this.props.pathSnippetStoreData}
+                                        scanningInProgress={this.props.scanningInProgress}
+                                        selectedRequirementHasVisualHelper={
+                                            requirementHasVisualHelper
+                                        }
+                                        isRequirementScanned={isRequirementScanned}
+                                        assessmentDefaultMessageGenerator={
+                                            deps.assessmentDefaultMessageGenerator
+                                        }
+                                    />
+                                )}
                             </>
                         </div>
                         {getRequirementContextSection({ ...requirementContextSectionConfig })}

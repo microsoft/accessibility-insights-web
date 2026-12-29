@@ -1,22 +1,27 @@
 // Copyright (c) Microsoft Corporation. All rights reserved.
 // Licensed under the MIT License.
 
-import { ScanIncompleteWarningId } from 'common/types/store-data/scan-incomplete-warnings';
+import {
+    scanAbortedMessage,
+    ScanIncompleteWarningId,
+} from 'common/types/store-data/scan-incomplete-warnings';
 import { UnifiedResult } from 'common/types/store-data/unified-data-interface';
-import { ScanIncompleteWarningDetector } from 'injected/scan-incomplete-warning-detector';
 import { isEmpty } from 'lodash';
 
-export type TextGenerator = (unifiedResults: UnifiedResult[]) => string | null;
+export type TextGenerator = (
+    unifiedResults: UnifiedResult[],
+    warnings: ScanIncompleteWarningId[],
+) => string | null;
 
 export class NotificationTextCreator {
-    constructor(private scanIncompleteWarningDetector: ScanIncompleteWarningDetector) {}
-
     public automatedChecksText: TextGenerator = (results: UnifiedResult[]) => {
         return null;
     };
 
-    public needsReviewText: TextGenerator = (results: UnifiedResult[]) => {
-        const warnings = this.scanIncompleteWarningDetector.detectScanIncompleteWarnings(null);
+    public needsReviewText: TextGenerator = (results, warnings) => {
+        if (warnings.includes('scan-aborted')) {
+            return scanAbortedMessage;
+        }
         if (isEmpty(results) && isEmpty(warnings)) {
             return 'Congratulations!\n\nNeeds review found no instances to review on this page.';
         }

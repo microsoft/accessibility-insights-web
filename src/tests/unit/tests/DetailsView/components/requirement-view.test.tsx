@@ -197,6 +197,13 @@ describe('RequirementViewTest', () => {
         } as RequirementViewProps;
     });
 
+    it('hides the empty instance table after an aborted scan', () => {
+        assessmentDataStub.scanIncompleteWarnings = ['scan-aborted'];
+        assessmentDataStub.testStepStatus[requirementStub.key].isStepScanned = false;
+        const result = render(<RequirementView {...props} />);
+        expect(result.container.querySelector('mock-requirementtablesection')).toBeNull();
+    });
+
     it('renders with content from props', () => {
         const renderResult = render(<RequirementView {...props} />);
         expect(renderResult.asFragment()).toMatchSnapshot();
