@@ -8,7 +8,8 @@ export class TargetPageInspector {
 
         const script = `inspect(document.querySelector(${sanitizedSelector}))`;
 
-        this.inspectedWindow.eval(script, { frameURL: frameUrl } as any);
+        // eval() only returns a promise in Chrome 151+, so the result can't be chained or relied on
+        void this.inspectedWindow.eval(script, { frameURL: frameUrl } as any);
     }
 
     private sanitizeSelector = (selector: any): string => {
