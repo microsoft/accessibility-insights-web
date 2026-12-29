@@ -64,9 +64,13 @@ export class AssessmentViewUpdateHandler {
         const assessmentDataUpdated = prevProps
             ? !isEqual(props.assessmentData, prevProps.assessmentData)
             : true;
+        const abortedCurrentStep =
+            prevProps &&
+            !this.isStepSwitched(prevProps, props) &&
+            props.assessmentData.scanIncompleteWarnings?.includes('scan-aborted');
         if (
             props.selectedRequirementIsEnabled === false ||
-            (isStepNotScanned && assessmentDataUpdated)
+            (isStepNotScanned && assessmentDataUpdated && !abortedCurrentStep)
         ) {
             props.deps
                 .getAssessmentActionMessageCreator()

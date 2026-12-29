@@ -174,6 +174,29 @@ describe('AssessmentViewTest', () => {
             assessmentActionMessageCreatorMock.verifyAll();
         });
 
+        test('reopening an aborted requirement can retry the scan', () => {
+            selectedRequirementIsEnabled = true;
+            const props = buildProps();
+            props.assessmentData.scanIncompleteWarnings = ['scan-aborted'];
+            testObject.onMount(props);
+            assessmentActionMessageCreatorMock.verify(
+                a => a.enableVisualHelper(firstAssessment.visualizationType, stepName, true, true),
+                Times.once(),
+            );
+        });
+
+        test('an abort warning does not trigger another scan', () => {
+            selectedRequirementIsEnabled = true;
+            const prevProps = buildProps();
+            const props = buildProps();
+            props.assessmentData.scanIncompleteWarnings = ['scan-aborted'];
+            testObject.update(prevProps, props);
+            assessmentActionMessageCreatorMock.verify(
+                a => a.enableVisualHelper(It.isAny(), It.isAny(), It.isAny(), It.isAny()),
+                Times.never(),
+            );
+        });
+
         test('enable because assessment data has been updated', () => {
             selectedRequirementIsEnabled = true;
             const prevProps = buildProps();

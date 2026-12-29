@@ -3,6 +3,7 @@
 import { UnifiedScanCompletedPayload } from 'background/actions/action-payloads';
 import { Message } from 'common/message';
 import { Messages } from 'common/messages';
+import { ScanIncompleteWarningId } from 'common/types/store-data/scan-incomplete-warnings';
 import {
     ToolData,
     UnifiedResult,
@@ -28,7 +29,10 @@ interface UnifiedResultSenderTestDefinition {
         input: ScanResults,
     ) => void;
     getNotificationText: () => string;
-    setupNotificationTextCreatorMock: (mock: IMock<NotificationTextCreator>) => void;
+    setupNotificationTextCreatorMock: (
+        mock: IMock<NotificationTextCreator>,
+        warnings: ScanIncompleteWarningId[],
+    ) => void;
 }
 
 describe('sendConvertedResults', () => {
@@ -74,9 +78,12 @@ describe('sendConvertedResults', () => {
         setupConverterMock: (mock: IMock<ConvertScanResultsToUnifiedResults>, input: ScanResults) =>
             mock.setup(m => m.automatedChecksConversion(input)).returns(() => unifiedResults),
         getNotificationText: () => automatedChecksText,
-        setupNotificationTextCreatorMock: (mock: IMock<NotificationTextCreator>) =>
+        setupNotificationTextCreatorMock: (
+            mock: IMock<NotificationTextCreator>,
+            warnings: ScanIncompleteWarningId[],
+        ) =>
             mock
-                .setup(m => m.automatedChecksText(unifiedResults))
+                .setup(m => m.automatedChecksText(unifiedResults, warnings))
                 .returns(() => automatedChecksText),
     };
 
@@ -87,8 +94,13 @@ describe('sendConvertedResults', () => {
         setupConverterMock: (mock: IMock<ConvertScanResultsToUnifiedResults>, input: ScanResults) =>
             mock.setup(m => m.needsReviewConversion(input)).returns(() => unifiedResults),
         getNotificationText: () => needsReviewText,
-        setupNotificationTextCreatorMock: (mock: IMock<NotificationTextCreator>) =>
-            mock.setup(m => m.needsReviewText(unifiedResults)).returns(() => needsReviewText),
+        setupNotificationTextCreatorMock: (
+            mock: IMock<NotificationTextCreator>,
+            warnings: ScanIncompleteWarningId[],
+        ) =>
+            mock
+                .setup(m => m.needsReviewText(unifiedResults, warnings))
+                .returns(() => needsReviewText),
     };
 
     const testCases = {
@@ -116,7 +128,10 @@ describe('sendConvertedResults', () => {
                     filterNeedsReviewResultsMock
                         .setup(m => m(axeInputResults))
                         .returns(val => inputResults);
-                    testDefinition.setupNotificationTextCreatorMock(notificationTextCreatorMock);
+                    testDefinition.setupNotificationTextCreatorMock(
+                        notificationTextCreatorMock,
+                        warnings,
+                    );
 
                     const notificationText = testDefinition.getNotificationText();
 

@@ -128,6 +128,18 @@ describe('IssuesTableTest', () => {
         expectMockedComponentPropsToMatchSnapshots([FailedInstancesSection]);
     });
 
+    it('keeps the heading without announcing an empty result when the scan aborted', () => {
+        const props = new TestPropsBuilder()
+            .setGetProviderMock(getProviderMock)
+            .setDeps(deps)
+            .setIssuesEnabled(true)
+            .build();
+        props.cardsViewData = null;
+        const result = render(<IssuesTable {...props} />);
+        expect(result.getByRole('heading')).not.toBeNull();
+        expect(result.container.querySelector('mock-failedinstancessection')).toBeNull();
+    });
+
     it('not scanning, issuesEnabled is true', () => {
         const props = new TestPropsBuilder()
             .setGetProviderMock(getProviderMock)

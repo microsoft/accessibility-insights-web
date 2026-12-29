@@ -315,7 +315,7 @@ export class MainWindowInitializer extends WindowInitializer {
             extractRelatedSelectors,
         );
 
-        const notificationTextCreator = new NotificationTextCreator(scanIncompleteWarningDetector);
+        const notificationTextCreator = new NotificationTextCreator();
 
         const unifiedResultSender = new UnifiedResultSender(
             this.browserAdapter.sendMessageToFrames,

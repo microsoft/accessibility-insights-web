@@ -87,7 +87,7 @@ export class UnifiedResultSender {
             },
             scanIncompleteWarnings,
             telemetry,
-            notificationText: notificationMessage(unifiedResults),
+            notificationText: notificationMessage(unifiedResults, scanIncompleteWarnings),
         };
 
         return payload;

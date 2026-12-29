@@ -4,12 +4,9 @@
 import { ScanIncompleteWarningId } from 'common/types/store-data/scan-incomplete-warnings';
 import { UnifiedResult } from 'common/types/store-data/unified-data-interface';
 import { NotificationTextCreator } from 'injected/analyzers/notification-text-creator';
-import { ScanIncompleteWarningDetector } from 'injected/scan-incomplete-warning-detector';
-import { IMock, Mock } from 'typemoq';
 
 describe('NotificationTextCreator', () => {
     let testSubject: NotificationTextCreator;
-    let scanIncompleteWarningDetectorMock: IMock<ScanIncompleteWarningDetector>;
     let unifiedResultStub: UnifiedResult;
     const testScanIncompletewarnings: ScanIncompleteWarningId[] = [
         'missing-required-cross-origin-permissions',
@@ -22,9 +19,14 @@ describe('NotificationTextCreator', () => {
     const instancesFoundText = 'Needs review found instances to review.';
 
     beforeEach(() => {
-        scanIncompleteWarningDetectorMock = Mock.ofType<ScanIncompleteWarningDetector>();
-        testSubject = new NotificationTextCreator(scanIncompleteWarningDetectorMock.object);
+        testSubject = new NotificationTextCreator();
         unifiedResultStub = { ruleId: 'test id' } as UnifiedResult;
+    });
+
+    it('does not announce success when Needs review aborts', () => {
+        expect(testSubject.needsReviewText([], ['scan-aborted'])).toBe(
+            'The scan did not complete. Try scanning the page again.',
+        );
     });
 
     it.each`
@@ -41,11 +43,9 @@ describe('NotificationTextCreator', () => {
     `(
         'generates text for needs review with results: $unifiedResults and warnings: $testScanWarnings',
         ({ unifiedResults, testScanWarnings, expectedText }) => {
-            scanIncompleteWarningDetectorMock
-                .setup(m => m.detectScanIncompleteWarnings(null))
-                .returns(() => testScanWarnings);
-
-            expect(testSubject.needsReviewText(unifiedResults)).toEqual(expectedText);
+            expect(testSubject.needsReviewText(unifiedResults, testScanWarnings)).toEqual(
+                expectedText,
+            );
         },
     );
 
@@ -63,11 +63,7 @@ describe('NotificationTextCreator', () => {
     `(
         'generates null for automated checks with $unifiedResults and $testScanWarnings', // automated checks uses notifications generated from visualizationMessages.Common.ScanCompleted
         ({ unifiedResults, testScanWarnings }) => {
-            scanIncompleteWarningDetectorMock
-                .setup(m => m.detectScanIncompleteWarnings(null))
-                .returns(testScanWarnings);
-
-            expect(testSubject.automatedChecksText(unifiedResults)).toEqual(null);
+            expect(testSubject.automatedChecksText(unifiedResults, testScanWarnings)).toEqual(null);
         },
     );
 });

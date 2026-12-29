@@ -24,8 +24,8 @@ export class ScanIncompleteWarningDetector {
             warnings.push('frame-skipped');
         }
 
-        if (results?.scanTimedOut) {
-            warnings.push('scan-timeout');
+        if (results?.scanTimedOut || results?.scanFailed) {
+            warnings.push('scan-aborted');
         }
 
         return warnings;

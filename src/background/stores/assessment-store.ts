@@ -397,8 +397,15 @@ export class AssessmentStore extends PersistentStore<AssessmentStoreData> {
         const test = payload.testType;
         const step = payload.key;
         const config = this.assessmentsProvider.forType(test).getVisualizationConfiguration();
-        const stepConfig = this.assessmentsProvider.getStep(test, step);
         const assessmentData = config.getAssessmentData(this.state);
+        assessmentData.scanIncompleteWarnings = payload.scanIncompleteWarnings;
+        if (payload.scanIncompleteWarnings?.includes('scan-aborted')) {
+            // An aborted scan provides no evidence to replace existing results or pass a new step.
+            await this.emitChanged();
+            return;
+        }
+
+        const stepConfig = this.assessmentsProvider.getStep(test, step);
         const { generatedAssessmentInstancesMap: currentGeneratedMap } = assessmentData;
         const generatedAssessmentInstancesMap =
             this.assessmentDataConverter.generateAssessmentInstancesMap(
@@ -412,7 +419,6 @@ export class AssessmentStore extends PersistentStore<AssessmentStoreData> {
             );
         assessmentData.generatedAssessmentInstancesMap = generatedAssessmentInstancesMap;
         assessmentData.testStepStatus[step].isStepScanned = true;
-        assessmentData.scanIncompleteWarnings = payload.scanIncompleteWarnings;
         this.updateTestStepStatusOnScanUpdate(assessmentData, step, test);
         await this.emitChanged();
     };

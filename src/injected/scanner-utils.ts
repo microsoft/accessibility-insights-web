@@ -51,12 +51,12 @@ export class ScannerUtils {
                 axeResults => complete(axeResults),
                 err => {
                     this.logger.log(`failed to scan with error - ${err}`);
-                    complete({ scanTimedOut: true });
+                    complete({ scanFailed: true });
                 },
             );
         } catch (err) {
             this.logger.log(`failed to start scan with error - ${err}`);
-            complete({ scanTimedOut: true });
+            complete({ scanFailed: true });
         }
     }
 

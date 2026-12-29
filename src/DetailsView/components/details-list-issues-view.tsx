@@ -8,6 +8,7 @@ import { CardSelectionMessageCreator } from 'common/message-creators/card-select
 import { NamedFC, ReactFCWithDisplayName } from 'common/react/named-fc';
 import { CardsViewModel } from 'common/types/store-data/card-view-model';
 import { FeatureFlagStoreData } from 'common/types/store-data/feature-flag-store-data';
+import { ScanIncompleteWarningId } from 'common/types/store-data/scan-incomplete-warnings';
 import { ScanMetadata } from 'common/types/store-data/unified-data-interface';
 import { UserConfigurationStoreData } from 'common/types/store-data/user-configuration-store';
 import { VisualizationStoreData } from 'common/types/store-data/visualization-store-data';
@@ -29,6 +30,7 @@ export interface DetailsListIssuesViewProps {
     configuration: VisualizationConfiguration;
     userConfigurationStoreData: UserConfigurationStoreData;
     scanMetadata: ScanMetadata;
+    scanIncompleteWarnings?: ScanIncompleteWarningId[];
     cardsViewData: CardsViewModel;
     instancesSection: ReactFCWithDisplayName<CommonInstancesSectionProps>;
     selectedTest: VisualizationType;
@@ -65,7 +67,11 @@ export const DetailsListIssuesView = NamedFC<DetailsListIssuesViewProps>(
                 featureFlags={props.featureFlagStoreData}
                 userConfigurationStoreData={props.userConfigurationStoreData}
                 scanMetadata={props.scanMetadata}
-                cardsViewData={props.cardsViewData}
+                cardsViewData={
+                    props.scanIncompleteWarnings?.includes('scan-aborted')
+                        ? null
+                        : props.cardsViewData
+                }
                 instancesSection={props.instancesSection}
                 visualizationStoreData={props.visualizationStoreData}
                 cardSelectionMessageCreator={props.cardSelectionMessageCreator}
