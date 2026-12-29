@@ -91,6 +91,14 @@ describe('Issues -> getNotificationMessage', () => {
             );
         });
 
+        it('returns an incomplete-results message for a scan timeout', () => {
+            const message = testSubject({}, ['scan-timeout']);
+
+            expect(message).toBe(
+                'The scan took too long to complete. Results may be incomplete.\nNo automated checks issues found.',
+            );
+        });
+
         it('no suffix added for unsupported warning id', () => {
             const testCase: TestCase = {
                 selectorMap: { key: 'value' },

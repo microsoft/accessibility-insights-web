@@ -24,6 +24,10 @@ export const getNotificationMessage = (
 };
 
 const getMessagePrefix = (warnings: ScanIncompleteWarningId[]): string => {
+    if (warnings.indexOf('scan-timeout') >= 0) {
+        return 'The scan took too long to complete. Results may be incomplete.\n';
+    }
+
     if (warnings.indexOf('missing-required-cross-origin-permissions') >= 0) {
         return 'There are iframes in the target page. Use FastPass or Assessment to provide additional permissions.\n';
     }

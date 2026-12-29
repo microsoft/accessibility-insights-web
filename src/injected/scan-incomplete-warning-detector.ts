@@ -20,8 +20,12 @@ export class ScanIncompleteWarningDetector {
             !this.permissionsStateStore.getState().hasAllUrlAndFilePermissions
         ) {
             warnings.push('missing-required-cross-origin-permissions');
-        } else if (results && results.framesSkipped) {
+        } else if (results?.framesSkipped) {
             warnings.push('frame-skipped');
+        }
+
+        if (results?.scanTimedOut) {
+            warnings.push('scan-timeout');
         }
 
         return warnings;

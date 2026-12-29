@@ -11,6 +11,7 @@ import {
     FastPassIframeWarningDeps,
     FastPassIframeWarningProps,
 } from 'DetailsView/components/iframe-warning';
+import { ScanTimeoutWarning } from 'DetailsView/components/scan-timeout-warning';
 
 export type ScanIncompleteWarningMessageBarProps =
     | FastPassIframeWarningProps
@@ -26,9 +27,11 @@ export type WarningConfiguration = {
 export const assessmentWarningConfiguration: WarningConfiguration = {
     'missing-required-cross-origin-permissions': AssessmentIframeWarning,
     'frame-skipped': IframeSkippedWarning,
+    'scan-timeout': ScanTimeoutWarning,
 };
 
 export const fastpassWarningConfiguration: WarningConfiguration = {
     'missing-required-cross-origin-permissions': FastPassIframeWarning,
     'frame-skipped': IframeSkippedWarning,
+    'scan-timeout': ScanTimeoutWarning,
 };

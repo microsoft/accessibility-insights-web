@@ -65,4 +65,10 @@ describe('ScanIncompleteWarningDetector', () => {
             );
         },
     );
+
+    it('should detect a scan timeout warning', () => {
+        const results = { scanTimedOut: true } as ScanResults;
+
+        expect(testSubject.detectScanIncompleteWarnings(results)).toStrictEqual(['scan-timeout']);
+    });
 });

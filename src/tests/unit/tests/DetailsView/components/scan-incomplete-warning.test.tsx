@@ -32,6 +32,7 @@ describe('ScanIncompleteWarning', () => {
         warningConfiguration = {
             'missing-required-cross-origin-permissions': scanIncompleteWarningStub,
             'frame-skipped': scanIncompleteWarningStub,
+            'scan-timeout': scanIncompleteWarningStub,
         };
     });
 

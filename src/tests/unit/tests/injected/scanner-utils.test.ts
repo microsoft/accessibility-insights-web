@@ -86,6 +86,57 @@ describe('ScannerUtilsTest', () => {
         });
     });
 
+    test('scan completes with an incomplete result when the scanner reports an error', done => {
+        scannerMock
+            .setup(sm => sm(It.isAny(), It.isAny(), It.isAny()))
+            .callback((_, __, errorCallback) => errorCallback(new Error('scan failed')));
+
+        testSubject = new ScannerUtils(
+            scannerMock.object,
+            Mock.ofType<Logger>().object,
+            null,
+            () => [],
+            1000,
+        );
+
+        testSubject.scan({}, results => {
+            expect(results.scanTimedOut).toBe(true);
+            expect(results.passes).toEqual([]);
+            done();
+        });
+    });
+
+    test('scan completes with an incomplete result when the scanner does not respond', () => {
+        jest.useFakeTimers();
+        try {
+            scannerMock.setup(sm => sm(It.isAny(), It.isAny(), It.isAny()));
+            testSubject = new ScannerUtils(
+                scannerMock.object,
+                Mock.ofType<Logger>().object,
+                null,
+                () => [],
+                1000,
+            );
+
+            const callback = jest.fn();
+            testSubject.scan({}, callback);
+
+            expect(callback).not.toHaveBeenCalled();
+            jest.advanceTimersByTime(1000);
+            expect(callback).toHaveBeenCalledWith(
+                expect.objectContaining({
+                    scanTimedOut: true,
+                    passes: [],
+                    violations: [],
+                    inapplicable: [],
+                    incomplete: [],
+                }),
+            );
+        } finally {
+            jest.useRealTimers();
+        }
+    });
+
     test('getFailingInstances', () => {
         const selectors = ['1', '2', '3'];
         const expectedElementSelectors = ['1', '2'];

@@ -98,6 +98,7 @@ export interface ScanResults {
     targetPageUrl: string;
     targetPageTitle: string;
     framesSkipped?: boolean;
+    scanTimedOut?: boolean;
 }
 
 export interface RuleDecorations {
