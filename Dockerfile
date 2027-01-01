@@ -5,21 +5,21 @@
 # reference: https://stackoverflow.com/a/51683309/3711475
 # reference: https://github.com/GoogleChrome/puppeteer/blob/master/docs/troubleshooting.md#running-puppeteer-in-docker
 
-FROM mcr.microsoft.com/playwright:v1.62.1-noble AS setup
+FROM mcr.microsoft.com/playwright:v1.62.1-resolute AS setup
 
 USER root
 
 # We need to update certificates before we can successfully update and install node
 # This is a workaround for https://github.com/nodesource/distributions/issues/1266
 #
-# We pin nodejs 26.x instead of accepting Playwright's default for consistency with
-# our other build environments. 
+# We pin nodejs instead of accepting Playwright's default for consistency with our other
+# build environments. Keep this in sync with /pipeline/install-node-prerequisites.yaml
 RUN apt-get update && \
   apt-get install ca-certificates && \
   apt-get update && \
   apt-get install -y curl && \
   curl -fsSL https://deb.nodesource.com/setup_26.x | bash - && \
-  apt-get install -y --allow-downgrades nodejs=26.* && \
+  apt-get install -y --allow-downgrades nodejs=26.15.1-1nodesource1 && \
   rm -rf /var/lib/apt/lists/*
 
 WORKDIR /app
