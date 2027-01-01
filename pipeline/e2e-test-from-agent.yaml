@@ -5,8 +5,8 @@ steps:
       displayName: build:dev
       timeoutInMinutes: 5
 
-    - script: yarn playwright install
-      displayName: install playwright
+    - script: yarn playwright install chromium --no-shell
+      displayName: install playwright browsers
       timeoutInMinutes: 5
 
     - script: yarn test:e2e --ci

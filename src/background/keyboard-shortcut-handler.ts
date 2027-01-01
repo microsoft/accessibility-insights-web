@@ -107,7 +107,7 @@ export class KeyboardShortcutHandler {
     }
 
     private async queryCurrentActiveTab(): Promise<Tabs.Tab> {
-        const tabQueryParams: chrome.tabs.QueryInfo = { active: true, currentWindow: true };
+        const tabQueryParams: Tabs.QueryQueryInfoType = { active: true, currentWindow: true };
         const currentActiveTabs = await this.browserAdapter.tabsQuery(tabQueryParams);
 
         if (currentActiveTabs && currentActiveTabs[0]) {

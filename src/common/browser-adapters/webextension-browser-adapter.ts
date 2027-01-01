@@ -170,7 +170,7 @@ export abstract class WebExtensionBrowserAdapter
     }
 
     public async setUserData(items: Object): Promise<void> {
-        return await browser.storage.local.set(items);
+        return await browser.storage.local.set(items as Record<string, unknown>);
     }
 
     public async getUserData(keys: string[]): Promise<{ [key: string]: any }> {

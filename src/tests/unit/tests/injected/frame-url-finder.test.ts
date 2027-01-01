@@ -46,7 +46,9 @@ describe(FrameUrlFinder, () => {
     });
 
     it('finds the current window location href at the current target level', async () => {
-        parentFrameMessenger.window.location = { href: 'http://parent.frame' } as Location;
+        (parentFrameMessenger.window as { location: Location }).location = {
+            href: 'http://parent.frame',
+        } as Location;
 
         const result = await parentFrameUrlFinder.getTargetFrameUrl(['#parent-element']);
 
@@ -54,7 +56,9 @@ describe(FrameUrlFinder, () => {
     });
 
     it('finds the child window location href if target points to a child', async () => {
-        childFrameMessenger.window.location = { href: 'http://child.frame' } as Location;
+        (childFrameMessenger.window as { location: Location }).location = {
+            href: 'http://child.frame',
+        } as Location;
 
         const result = await parentFrameUrlFinder.getTargetFrameUrl([
             '#child-frame',

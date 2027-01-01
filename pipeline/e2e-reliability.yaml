@@ -37,7 +37,7 @@ extends:
             skipBuildTagsForGitHubPullRequests: true
             # SFI ES-4.2.4: CFSClean blocks the public package feeds. Permissive is the
             # base policy; 1ES currently overrides it with the centrally-applied DefaultDeny.
-            networkIsolationPolicy: Permissive,CFSClean
+            networkIsolationPolicy: Permissive,CFSClean,Playwright,GoogleStorage
         sdl:
             codeql:
                 compiled:

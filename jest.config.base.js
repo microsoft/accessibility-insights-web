@@ -1,5 +1,12 @@
 // Copyright (c) Microsoft Corporation. All rights reserved.
 // Licensed under the MIT License.
+const fs = require('fs');
+const path = require('path');
+
+// @swc/jest only looks for .swcrc in the current working directory, so projects under
+// packages/ would otherwise fall back to a default target our @swc/core does not support.
+const swcConfig = JSON.parse(fs.readFileSync(path.join(__dirname, '.swcrc'), 'utf8'));
+
 module.exports = {
     clearMocks: true,
     collectCoverage: true,
@@ -47,6 +54,6 @@ module.exports = {
     testPathIgnorePatterns: ['/dist/', '/out/'],
     transformIgnorePatterns: ['node_modules/(?!uuid/)'],
     transform: {
-        '^.+\\.(ts|tsx|js|jsx)$': ['@swc/jest'],
+        '^.+\\.(ts|tsx|js|jsx)$': ['@swc/jest', swcConfig],
     },
 };

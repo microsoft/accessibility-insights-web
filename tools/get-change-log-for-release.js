@@ -3,7 +3,7 @@
 const fs = require('fs');
 const path = require('path');
 const { Command } = require('commander');
-const simpleGit = require('simple-git');
+const { simpleGit } = require('simple-git');
 
 const main = async () => {
     const params = parseCommandLineArguments();
